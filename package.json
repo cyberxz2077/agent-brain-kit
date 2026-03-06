@@ -1,0 +1,13 @@
+{
+  "name": "agent-brain-kit",
+  "version": "0.1.0",
+  "description": "Install a layered AI brain scaffold with SOUL, PREFERENCE, MEMORY, FLASHBACK, and LOGS.",
+  "license": "MIT",
+  "bin": {
+    "ai-brain-init": "node/bin/ai-brain-init.js"
+  },
+  "files": [
+    "node/bin",
+    "templates"
+  ]
+}

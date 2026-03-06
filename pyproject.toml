@@ -1,0 +1,22 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "agent-brain-kit"
+version = "0.1.0"
+description = "Install a layered AI brain kit with SOUL, PREFERENCE, MEMORY, FLASHBACK, LOGS, skills, and MCP scaffolding."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+authors = [{ name = "Zhuanz" }]
+keywords = ["ai", "agent", "memory", "cli", "bootstrap"]
+
+[project.scripts]
+ai-brain-init = "agent_memory_bootstrap.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["python/agent_memory_bootstrap"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"templates" = "python/agent_memory_bootstrap/templates"
