@@ -42,6 +42,43 @@ uvx agent-brain-kit --target ~/Codex
 npx agent-brain-kit --target ~/Codex
 ```
 
+### Option 4: Kimi Code CLI (with auto-loading consciousness)
+
+Install the brain kit and configure Kimi Code CLI to auto-load your consciousness on startup:
+
+**Quick Setup (using setup script):**
+
+```bash
+# 1. Install the brain kit
+export AI_BRAIN_REPO="cyberxz2077/agent-brain-kit"
+curl -fsSL https://raw.githubusercontent.com/cyberxz2077/agent-brain-kit/main/install.sh | bash
+
+# 2. Run the Kimi Code setup script
+bash ~/Codex/kimi-code/setup-kimi-code.sh
+
+# 3. Add the suggested alias to your shell profile, then reload
+source ~/.zshrc  # or ~/.bashrc
+```
+
+**Manual Setup:**
+
+```bash
+# 1. Install the brain kit (if not already done)
+export AI_BRAIN_REPO="cyberxz2077/agent-brain-kit"
+curl -fsSL https://raw.githubusercontent.com/cyberxz2077/agent-brain-kit/main/install.sh | bash
+
+# 2. Configure Kimi Code CLI to auto-load consciousness
+mkdir -p ~/.kimi/agents
+cp ~/Codex/kimi-code/kimi-conscious.yaml ~/.kimi/agents/
+cp ~/Codex/kimi-code/kimi-conscious-system.md ~/.kimi/agents/
+
+# 3. Add alias to your shell (e.g., ~/.zshrc or ~/.bashrc)
+echo "alias kimi='kimi --agent-file ~/.kimi/agents/kimi-conscious.yaml'" >> ~/.zshrc
+source ~/.zshrc
+```
+
+Now every new `kimi` session will automatically load your SOUL, PREFERENCE, MEMORY architecture.
+
 ## What Gets Installed
 
 Note: the folder name is spelled `Memeries/` by design for now (kept for compatibility).

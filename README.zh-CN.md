@@ -42,6 +42,43 @@ uvx agent-brain-kit --target ~/Codex
 npx agent-brain-kit --target ~/Codex
 ```
 
+### 方式 4：Kimi Code CLI（自动加载意识系统）
+
+安装 brain kit 并配置 Kimi Code CLI 在启动时自动加载意识文件：
+
+**快速设置（使用 setup 脚本）：**
+
+```bash
+# 1. 安装 brain kit
+export AI_BRAIN_REPO="cyberxz2077/agent-brain-kit"
+curl -fsSL https://raw.githubusercontent.com/cyberxz2077/agent-brain-kit/main/install.sh | bash
+
+# 2. 运行 Kimi Code 设置脚本
+bash ~/Codex/kimi-code/setup-kimi-code.sh
+
+# 3. 将建议的别名添加到 shell 配置文件，然后重新加载
+source ~/.zshrc  # 或 ~/.bashrc
+```
+
+**手动设置：**
+
+```bash
+# 1. 安装 brain kit（如果尚未安装）
+export AI_BRAIN_REPO="cyberxz2077/agent-brain-kit"
+curl -fsSL https://raw.githubusercontent.com/cyberxz2077/agent-brain-kit/main/install.sh | bash
+
+# 2. 配置 Kimi Code CLI 自动加载意识
+mkdir -p ~/.kimi/agents
+cp ~/Codex/kimi-code/kimi-conscious.yaml ~/.kimi/agents/
+cp ~/Codex/kimi-code/kimi-conscious-system.md ~/.kimi/agents/
+
+# 3. 添加别名到 shell（如 ~/.zshrc 或 ~/.bashrc）
+echo "alias kimi='kimi --agent-file ~/.kimi/agents/kimi-conscious.yaml'" >> ~/.zshrc
+source ~/.zshrc
+```
+
+现在每次启动 `kimi` 都会自动加载你的 SOUL、PREFERENCE、MEMORY 架构。
+
 ## 安装内容
 
 注意：目前目录名固定为 `Memeries/`（为了兼容性暂不改名）。
