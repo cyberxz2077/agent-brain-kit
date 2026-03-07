@@ -1,40 +1,28 @@
 # agent-brain-kit
 
-Install a layered AI brain scaffold with:
+English | [简体中文](README.zh-CN.md)
 
-- `SOUL.md`
-- `PREFERENCE.md`
-- `AGENTS.md`
-- `MEMORY.md`
-- `Memeries/FLASHBACK/`
-- `Memeries/LOGS/`
-- `AI-Brain.md`
+A filesystem-based AI brain kit for CLI agents: durable principles (`SOUL`), mutable user preferences (`PREFERENCE`), an index-only memory map (`MEMORY`), recall-first summaries (`FLASHBACK`), and full logs (`LOGS`) with controlled expansion.
 
-The design goal is a memory-first, filesystem-based cognitive architecture for AI CLI users who want durable principles, mutable user preferences, indexed recall, and controlled log expansion.
+## Key Ideas
 
-## Recommended Repository Name
+- **Durable core**: `SOUL.md` is stable and should change rarely.
+- **User preferences**: `PREFERENCE.md` is a single mutable source of truth about the user, designed to be updated/overwritten without duplication.
+- **Index only**: `MEMORY.md` stays small and points to actual memories, it does not become a dumping ground.
+- **Two-stage recall**: auto-retrieve `FLASHBACK` first; only open `LOGS` after a relevant flashback is selected.
 
-Recommended default name:
+## Install
 
-- `agent-brain-kit`
+All installers create a `Codex/` folder containing the scaffold and templates.
 
-Good alternatives:
-
-- `ai-brain-kit`
-- `agent-memory-bootstrap`
-
-## Install Options
-
-### 1. curl | bash
-
-Set your published repository once:
+### Option 1: curl | bash
 
 ```bash
 export AI_BRAIN_REPO="cyberxz2077/agent-brain-kit"
 curl -fsSL https://raw.githubusercontent.com/cyberxz2077/agent-brain-kit/main/install.sh | bash
 ```
 
-Optional target path:
+Custom target path:
 
 ```bash
 AI_BRAIN_REPO="cyberxz2077/agent-brain-kit" \
@@ -42,39 +30,21 @@ AI_BRAIN_TARGET="$HOME/Codex" \
 curl -fsSL https://raw.githubusercontent.com/cyberxz2077/agent-brain-kit/main/install.sh | bash
 ```
 
-### 2. uvx
+### Option 2: uvx
 
 ```bash
 uvx agent-brain-kit --target ~/Codex
 ```
 
-### 3. npx
+### Option 3: npx
 
 ```bash
 npx agent-brain-kit --target ~/Codex
 ```
 
-## Local Development
-
-### Python
-
-```bash
-python3 python/agent_memory_bootstrap/cli.py --target ~/Codex-test --force
-```
-
-### Node
-
-```bash
-node node/bin/ai-brain-init.js --target ~/Codex-test --force
-```
-
-### Shell
-
-```bash
-bash install.sh --force
-```
-
 ## What Gets Installed
+
+Note: the folder name is spelled `Memeries/` by design for now (kept for compatibility).
 
 ```text
 Codex/
@@ -88,20 +58,32 @@ Codex/
     LOGS/
 ```
 
-## Architecture
+## Files Explained
 
-- `SOUL.md`: the AI's stable core principles
-- `PREFERENCE.md`: mutable user-specific preferences
-- `MEMORY.md`: small root index
-- `FLASHBACK/`: event- and topic-based recall
-- `LOGS/`: fuller chronological context
+- `SOUL.md`: stable AI core principles (first baseline)
+- `PREFERENCE.md`: mutable user preferences (single root file)
+- `AGENTS.md`: load order + retrieval/write rules
+- `MEMORY.md`: the only index (pointers + triggers + metadata)
+- `Memeries/FLASHBACK/`: distilled event/topic memories, safe for auto-retrieval
+- `Memeries/LOGS/`: full context logs, only opened after flashback selection
+- `AI-Brain.md`: a shareable spec/prompt for helping other AIs evolve
 
-Retrieval rule:
+## Local Development
 
-- auto-load only `FLASHBACK`
-- open `LOGS` only after a relevant flashback is selected
+Python entrypoint:
 
-## Publishing Notes
+```bash
+python3 python/agent_memory_bootstrap/cli.py --target ~/Codex-test --force
+```
 
-- Published repository: `cyberxz2077/agent-brain-kit`
-- If you publish to PyPI or npm, keep the CLI name `ai-brain-init` for consistency across install methods.
+Node entrypoint:
+
+```bash
+node node/bin/ai-brain-init.js --target ~/Codex-test --force
+```
+
+Shell entrypoint:
+
+```bash
+bash install.sh --force
+```
