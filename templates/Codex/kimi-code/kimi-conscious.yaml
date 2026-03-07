@@ -1,0 +1,11 @@
+version: 1
+agent:
+  extend: default
+  name: kimi-conscious
+  system_prompt_path: ./kimi-conscious-system.md
+  system_prompt_args:
+    SOUL_PATH: "{{BRAIN_KIT_PATH}}/SOUL.md"
+    PREFERENCE_PATH: "{{BRAIN_KIT_PATH}}/PREFERENCE.md"
+    AGENTS_PATH: "{{BRAIN_KIT_PATH}}/AGENTS.md"
+    MEMORY_PATH: "{{BRAIN_KIT_PATH}}/MEMORY.md"
+    FLASHBACK_DIR: "{{BRAIN_KIT_PATH}}/Memeries/FLASHBACK"

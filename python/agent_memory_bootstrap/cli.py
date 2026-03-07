@@ -22,7 +22,9 @@ def _template_root() -> Path:
 
 
 def _replace_placeholders(content: str, install_root: Path) -> str:
-    return content.replace("__INSTALL_ROOT__", str(install_root))
+    content = content.replace("__INSTALL_ROOT__", str(install_root))
+    content = content.replace("{{BRAIN_KIT_PATH}}", str(install_root))
+    return content
 
 
 def install(target: Path, force: bool) -> int:
